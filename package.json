@@ -1,0 +1,47 @@
+{
+  "name": "@bifrost/rippling-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Rippling HR/IT/Finance platform — employees, departments, leave management, groups, and company data",
+  "keywords": [
+    "mcp",
+    "rippling",
+    "hr",
+    "hris",
+    "payroll",
+    "model-context-protocol",
+    "ai",
+    "agent"
+  ],
+  "license": "MIT",
+  "author": "Bifrost Labs",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "rippling-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
