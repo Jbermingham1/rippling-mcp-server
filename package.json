@@ -1,5 +1,5 @@
 {
-  "name": "@bifrost/rippling-mcp",
+  "name": "rippling-mcp-server",
   "version": "0.1.0",
   "description": "MCP server for Rippling HR/IT/Finance platform — employees, departments, leave management, groups, and company data",
   "keywords": [
@@ -13,7 +13,15 @@
     "agent"
   ],
   "license": "MIT",
-  "author": "Bifrost Labs",
+  "author": "Jarrad Bermingham",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bifrost-mcp/rippling-mcp.git"
+  },
+  "homepage": "https://github.com/bifrost-mcp/rippling-mcp",
+  "bugs": {
+    "url": "https://github.com/bifrost-mcp/rippling-mcp/issues"
+  },
   "type": "module",
   "main": "dist/index.js",
   "bin": {

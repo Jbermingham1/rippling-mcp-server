@@ -1,8 +1,9 @@
 # Rippling MCP Server
 
-[![npm version](https://img.shields.io/npm/v/@bifrost/rippling-mcp)](https://www.npmjs.com/package/@bifrost/rippling-mcp)
+[![npm version](https://img.shields.io/npm/v/rippling-mcp-server)](https://www.npmjs.com/package/rippling-mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/MCP-Compatible-blue)](https://modelcontextprotocol.io)
+[![GitHub](https://img.shields.io/github/stars/bifrost-mcp/rippling-mcp)](https://github.com/bifrost-mcp/rippling-mcp)
 
 An open-source [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for the [Rippling](https://www.rippling.com/) HR/IT/Finance platform. Connect any AI agent or LLM to your Rippling workspace — query employees, manage leave requests, view company structure, and more.
 
@@ -29,7 +30,7 @@ Add to your `claude_desktop_config.json`:
   "mcpServers": {
     "rippling": {
       "command": "npx",
-      "args": ["-y", "@bifrost/rippling-mcp"],
+      "args": ["-y", "rippling-mcp-server"],
       "env": {
         "RIPPLING_API_TOKEN": "your_api_token_here"
       }
@@ -147,4 +148,4 @@ MIT
 
 ## Contributing
 
-Issues and PRs welcome. This is part of the [Bifrost](https://github.com/bifrost-labs) MCP infrastructure project.
+Issues and PRs welcome.
