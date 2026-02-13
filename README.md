@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/rippling-mcp-server)](https://www.npmjs.com/package/rippling-mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/MCP-Compatible-blue)](https://modelcontextprotocol.io)
-[![GitHub](https://img.shields.io/github/stars/bifrost-mcp/rippling-mcp)](https://github.com/bifrost-mcp/rippling-mcp)
+[![GitHub](https://img.shields.io/github/stars/Jbermingham1/rippling-mcp-server)](https://github.com/Jbermingham1/rippling-mcp-server)
 
 An open-source [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for the [Rippling](https://www.rippling.com/) HR/IT/Finance platform. Connect any AI agent or LLM to your Rippling workspace — query employees, manage leave requests, view company structure, and more.
 
