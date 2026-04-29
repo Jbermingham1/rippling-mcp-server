@@ -7,13 +7,38 @@
 
 An open-source [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for the [Rippling](https://www.rippling.com/) HR/IT/Finance platform. Connect any AI agent or LLM to your Rippling workspace — query employees, manage leave requests, view company structure, and more.
 
+## Why
+
+Rippling holds the operational truth about a company: who works there, what teams they sit on, who has approval authority, who's on leave. AI agents that need to act on that truth — onboarding bots, IT-provisioning agents, leave-approval workflows, internal HR Q&A — need access to it. Most teams either rebuild this access ad-hoc per agent (brittle, duplicative) or skip the integration entirely (so agents stay shallow). MCP fixes that: standardise the interface once, expose it to every MCP client (Claude Desktop, Cursor, Continue, custom agents). This server is that interface for Rippling.
+
+## Architecture
+
+```
+   ┌────────────┐                ┌──────────────────────┐
+   │   Claude   │ ─── stdio ──▶ │  rippling-mcp-server │
+   │  (or any   │ ◀── JSON ─── │                      │
+   │ MCP client)│                │  18 tools, 6 domains │
+   └────────────┘                │  Zod-validated input │
+                                 │  rate-limit aware    │
+                                 │  structured errors   │
+                                 └──────────┬───────────┘
+                                            │ HTTPS + bearer token
+                                            ▼
+                                 ┌──────────────────────┐
+                                 │  Rippling Platform   │
+                                 │  API V1              │
+                                 └──────────────────────┘
+```
+
 ## Features
 
 - **18 tools** across 6 domains: Company, Employees, Organization, Leave, Groups, Activity
 - **Bearer token auth** — simple API token setup, no OAuth dance required
-- **Rate limit aware** — respects Rippling's rate limit headers
-- **AI-friendly errors** — structured error messages with actionable fix suggestions
-- **TypeScript** — full type safety, built with `@modelcontextprotocol/sdk`
+- **Rate limit aware** — respects Rippling's `x-ratelimit-*` response headers, pauses near limits
+- **Zod-validated inputs** — every tool input is schema-checked before the API call
+- **AI-friendly errors** — structured error messages with actionable fix suggestions per HTTP status (401 → token issue, 403 → scope, 429 → rate limit, 404 → not found)
+- **TypeScript strict** — full type safety, built with `@modelcontextprotocol/sdk`
+- **Published to Smithery** — one-click install for any MCP client
 
 ## Quick Start
 
@@ -141,6 +166,14 @@ This server wraps the [Rippling Platform API](https://developer.rippling.com/) (
 - API token permissions determine which fields are returned per employee
 - Rate limits are enforced by Rippling (monitor via response headers)
 - Leave request processing requires appropriate admin permissions
+
+## When to use this (and when not to)
+
+| Use this when… | Reach for something else when… |
+|---|---|
+| You want a Rippling integration for any MCP-compatible agent (Claude Desktop, Cursor, Continue, custom) | You're building a standalone Rippling app outside the AI/MCP context (use the [Rippling SDK](https://developer.rippling.com/) directly) |
+| You want Bearer-token simplicity for read-mostly automation | You need write-heavy HR mutations beyond what V1 exposes |
+| You want strict input validation at the agent boundary | You want unfiltered API access without schema enforcement |
 
 ## License
 
